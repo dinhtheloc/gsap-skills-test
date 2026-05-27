@@ -1,0 +1,219 @@
+.sections {
+  background: #07060e;
+  color: #f4f2ff;
+}
+
+.sections section {
+  box-sizing: border-box;
+}
+
+/* ---------- A) Feature cards ---------- */
+.features {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 12vh, 9rem) 1.5rem;
+  text-align: center;
+}
+
+.features__kicker {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9b94c4;
+}
+
+.features__title {
+  margin: 0 0 3rem;
+  font-size: clamp(1.9rem, 4.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f4f2ff;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.25rem;
+  text-align: left;
+}
+
+.feature {
+  padding: 1.75rem;
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  will-change: transform, opacity;
+}
+
+.feature__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.4rem;
+  border-radius: 12px;
+  background: rgba(170, 59, 255, 0.16);
+  border: 1px solid rgba(170, 59, 255, 0.3);
+}
+
+.feature__title {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #f4f2ff;
+}
+
+.feature__body {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #b3acd0;
+}
+
+/* ---------- B) Pinned horizontal scroll ---------- */
+.h-scroll {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.h-track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+
+.panel {
+  flex: 0 0 100vw;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 2rem clamp(1.5rem, 8vw, 9rem);
+}
+
+.panel--1 {
+  background: radial-gradient(120% 120% at 20% 20%, #5b1ba8 0%, #18112e 60%);
+}
+.panel--2 {
+  background: radial-gradient(120% 120% at 80% 20%, #1b4ba8 0%, #11182e 60%);
+}
+.panel--3 {
+  background: radial-gradient(120% 120% at 20% 80%, #a81b6e 0%, #2e1122 60%);
+}
+.panel--4 {
+  background: radial-gradient(120% 120% at 80% 80%, #1b8a6e 0%, #112e25 60%);
+}
+
+.panel__inner {
+  max-width: 34rem;
+  text-align: left;
+  will-change: transform, opacity;
+}
+
+.panel__tag {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ece9ff;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.panel__num {
+  display: block;
+  margin-top: 1.25rem;
+  font-size: clamp(3rem, 9vw, 6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.panel__title {
+  margin: 0.5rem 0 1rem;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.panel__body {
+  margin: 0;
+  font-size: clamp(1rem, 1.7vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ---------- C) Stats + CTA ---------- */
+.stats {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(5rem, 14vh, 10rem) 1.5rem;
+  text-align: center;
+}
+
+.stats__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.stat__num {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.15rem;
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(110deg, #c084fc 0%, #6ea8ff 60%, #46e6a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat__suffix {
+  font-size: 0.5em;
+  font-weight: 600;
+}
+
+.stat__label {
+  margin: 0.75rem 0 0;
+  font-size: 0.98rem;
+  color: #b3acd0;
+}
+
+.stats__cta {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #f4f2ff;
+}
+
+.stats__btn {
+  display: inline-block;
+  padding: 0.9rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #14101f;
+  text-decoration: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #c084fc, #8a6bff);
+  box-shadow: 0 12px 34px -10px rgba(170, 59, 255, 0.75);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stats__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px -8px rgba(170, 59, 255, 0.9);
+}
+
+.stats__btn:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}

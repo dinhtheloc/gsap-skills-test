@@ -1,0 +1,282 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+  padding: clamp(4rem, 10vh, 8rem) 1.5rem;
+  text-align: center;
+  color: #f4f2ff;
+  background: radial-gradient(
+    125% 125% at 50% 8%,
+    #1b1536 0%,
+    #0c0a18 55%,
+    #07060e 100%
+  );
+}
+
+/* ---------- Background plane (furthest) ---------- */
+.hero__bg {
+  position: absolute;
+  inset: -20% 0; /* extra bleed so parallax never reveals an edge */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  will-change: transform;
+}
+
+.hero__orb--a {
+  top: 4%;
+  left: 10%;
+  width: 30vw;
+  height: 30vw;
+  background: #aa3bff;
+  opacity: 0.7;
+}
+
+.hero__orb--b {
+  top: 28%;
+  right: 6%;
+  width: 26vw;
+  height: 26vw;
+  background: #4f7bff;
+  opacity: 0.6;
+}
+
+.hero__orb--c {
+  bottom: -4%;
+  left: 36%;
+  width: 24vw;
+  height: 24vw;
+  background: #ff4fa3;
+  opacity: 0.5;
+}
+
+.hero__grid {
+  position: absolute;
+  inset: -10% 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 30%, transparent 78%);
+  will-change: transform;
+}
+
+/* ---------- Mid-ground floating chips ---------- */
+.hero__float {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero__chip {
+  position: absolute;
+  padding: 0.42rem 0.85rem;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.82rem;
+  color: #e2ddff;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  will-change: transform;
+}
+
+.hero__chip--1 {
+  top: 18%;
+  left: 7%;
+}
+.hero__chip--2 {
+  top: 23%;
+  right: 9%;
+}
+.hero__chip--3 {
+  bottom: 24%;
+  left: 11%;
+}
+.hero__chip--4 {
+  top: 54%;
+  right: 6%;
+}
+
+/* ---------- Content (foreground) ---------- */
+.hero__content {
+  position: relative;
+  z-index: 2;
+  max-width: 56rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  will-change: transform, opacity;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: #c9c3e6;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+.hero__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #46e6a0;
+  box-shadow: 0 0 10px #46e6a0;
+}
+
+.hero__title {
+  margin: 0;
+  font-weight: 600;
+  font-size: clamp(2.5rem, 7vw, 5.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: #f4f2ff;
+}
+
+/* Mask clips the line so it slides up cleanly into view. */
+.hero__line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* room for descenders while masking */
+}
+
+.hero__line {
+  display: block;
+  will-change: transform;
+}
+
+.hero__line em {
+  font-style: normal;
+  background: linear-gradient(110deg, #c084fc 0%, #6ea8ff 60%, #46e6a0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__subtitle {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  color: #b9b3d4;
+}
+
+.hero__subtitle code {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  padding: 0.1em 0.4em;
+  border-radius: 5px;
+  color: #e9e4ff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Actions ---------- */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.hero__btn {
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.hero__btn--primary {
+  color: #14101f;
+  background: linear-gradient(110deg, #c084fc, #8a6bff);
+  box-shadow: 0 10px 30px -10px rgba(170, 59, 255, 0.7);
+}
+
+.hero__btn--ghost {
+  color: #ece9ff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.hero__btn:hover {
+  transform: translateY(-2px);
+}
+
+.hero__btn--primary:hover {
+  box-shadow: 0 14px 34px -8px rgba(170, 59, 255, 0.85);
+}
+
+.hero__btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.hero__btn:focus-visible {
+  outline: 2px solid #c084fc;
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll cue ---------- */
+.hero__scroll {
+  position: absolute;
+  z-index: 2;
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8e88ad;
+}
+
+.hero__scroll-track {
+  width: 24px;
+  height: 38px;
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+  box-sizing: border-box;
+}
+
+.hero__scroll-dot {
+  width: 4px;
+  height: 8px;
+  border-radius: 999px;
+  background: #c9c3e6;
+  will-change: transform;
+}
+
+/* Tame blur-heavy layers a touch for reduced-motion users. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__orb {
+    filter: blur(48px);
+  }
+}
